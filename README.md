@@ -18,7 +18,7 @@ python3 -m http.server 5173
 仓库：[qjy0126/kakobuysheetlink](https://github.com/qjy0126/kakobuysheetlink)。
 
 - GitHub Pages：Settings → Pages，Source 选 `main` / `/ (root)`。`CNAME` 已写成 `kakobuysheetlink.com`。
-- Cloudflare（Wrangler）：`.assetsignore` 已排除 `img/products`，部署时不会上传大批商品图。
+- Cloudflare（Wrangler）：`.assetsignore` 已排除 `img/products`（体积太大）。线上商品图走 jsDelivr（GitHub `main`），本地仍读本地文件。
 
 域名 DNS（GitHub Pages）：
 

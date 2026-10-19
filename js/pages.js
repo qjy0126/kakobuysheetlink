@@ -8,16 +8,18 @@
   }
 
   function renderHome() {
+    const label = (c) => (KF.catLabel && KF.catLabel(c.slug)) || c.label;
+    const tt = (k) => (KF.t && KF.t(k)) || k;
     const pills = (KF.categories || []).map((c) =>
-      `<a class="pill" href="${KF.catPath(c.slug)}">${c.label}</a>`
-    ).join("") + `<a class="pill" href="${KF.findsPath()}">All finds</a>`;
+      `<a class="pill" href="${KF.catPath(c.slug)}">${label(c)}</a>`
+    ).join("") + `<a class="pill" href="${KF.findsPath()}">${tt("all_finds")}</a>`;
     fill("pill-row", pills);
     fill("latest-pills", pills);
     fill("cat-grid", KF.categories.map((c) => `
       <a class="cat-tile" href="${KF.catPath(c.slug)}">
-        <img src="${KF.asset(c.image)}" alt="${c.label}" loading="lazy" decoding="async" />
-        <h3>${c.label}</h3>
-        <span>Browse sheet links</span>
+        <img src="${KF.asset(c.image)}" alt="${label(c)}" loading="lazy" decoding="async" />
+        <h3>${label(c)}</h3>
+        <span>${tt("browse_sheet_links")}</span>
       </a>
     `).join(""));
     const latest = KF.products.filter((p) => p.popular || p.featured).slice(0, 24);
@@ -118,12 +120,17 @@
   }
 
   function catLabel(slug) {
+    if (KF.catLabel) return KF.catLabel(slug);
     return (
       KF.categories.find((c) => c.slug === slug) ||
       KF.nav.apparel.find((c) => c.slug === slug) ||
       KF.nav.lifestyle.find((c) => c.slug === slug) ||
       { label: slug }
     ).label;
+  }
+
+  function tt(key) {
+    return (KF.t && KF.t(key)) || key;
   }
 
   function itemIdFrom(item) {
@@ -191,7 +198,7 @@
     page.innerHTML = `
       <div class="item-bar">
         <nav class="crumbs" id="crumbs">
-          <a href="${KF.findsPath()}">Spreadsheet</a><span>/</span>
+          <a href="${KF.findsPath()}">${tt("spreadsheet")}</a><span>/</span>
           <a href="${KF.catPath(item.category)}">${escapeHtml(cat)}</a><span>/</span>
           <span>${escapeHtml(brand)}</span>
         </nav>
@@ -221,23 +228,23 @@
           <h1 id="item-title">${escapeHtml(item.title)}</h1>
           <p class="item-sub">${escapeHtml(brand)} · ${escapeHtml(cat)}</p>
           <div class="item-stats" id="item-rating">
-            <span class="stat-quality"><b>${qualityScore(item)}</b>/10 quality</span>
+            <span class="stat-quality"><b>${qualityScore(item)}</b>/10 ${tt("quality")}</span>
             <span class="stat-stars">${KF.ui.stars(item.rating)} <em>${Number(item.rating || 0).toFixed(1)}</em></span>
-            <span class="stat-views">${itemViews(item)} views</span>
+            <span class="stat-views">${itemViews(item)} ${tt("views")}</span>
           </div>
           <div class="item-price-row">
-            <div class="price" id="item-price">${KF.money(item.price)}</div>
-            <a class="btn-ext" href="${buy}" target="_blank" rel="noopener" aria-label="Open on Kakobuy" title="Open on Kakobuy">↗</a>
+            <div class="price" id="item-price" data-price="${item.price}">${KF.money(item.price)}</div>
+            <a class="btn-ext" href="${buy}" target="_blank" rel="noopener" aria-label="${tt("open_kakobuy")}" title="${tt("open_kakobuy")}">↗</a>
           </div>
           <a class="btn btn-buy" id="buy-link" href="${buy}" target="_blank" rel="noopener">
             <img class="buy-k" src="${KF.asset("img/k.svg")}" alt="" width="18" height="22" />
-            <span>Buy on Kakobuy</span>
+            <span>${tt("buy_kakobuy")}</span>
             <span class="buy-arrow">↑</span>
           </a>
           <div class="item-seller">
             <span class="seller-mark"><img src="${KF.asset("img/k.svg")}" alt="" width="14" height="18" /></span>
             <span class="seller-name">kakobuyspreadsheet</span>
-            <span class="seller-badge">TRUSTED</span>
+            <span class="seller-badge">${tt("trusted")}</span>
           </div>
         </aside>
       </div>
