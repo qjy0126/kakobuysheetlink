@@ -21,8 +21,8 @@ KF.site = {
   signup: "https://ikako.vip/r/9v88f",
 };
 
-// Product thumbs are omitted from Workers uploads (.assetsignore) — load from GitHub via jsDelivr.
-KF.productImgCdn = "https://cdn.jsdelivr.net/gh/qjy0126/kakobuysheetlink@main/";
+// Product thumbs are omitted from Workers uploads (.assetsignore) — load from shared catalog host.
+KF.productImgCdn = "https://kakobuyqcsheets.com/";
 KF.useRemoteProducts = !/^(localhost|127\.0\.0\.1)$/i.test(location.hostname);
 
 KF.asset = (path) => {
@@ -43,7 +43,8 @@ KF.href = (path) => KF.asset(path);
   const fix = (img) => {
     const raw = img.getAttribute("src") || "";
     const m = raw.match(/img\/products\/[^?#]+/i);
-    if (!m || /^https?:\/\//i.test(raw)) return;
+    if (!m) return;
+    if (raw.startsWith(KF.productImgCdn)) return;
     img.src = KF.productImgCdn + m[0];
   };
   const run = () => document.querySelectorAll('img[src*="img/products/"]').forEach(fix);
